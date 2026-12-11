@@ -1,0 +1,23 @@
+# 사진·명단·전화번호·얼굴 정보는 모두 data/ 안에만 둔다. 절대 올리지 않는다.
+data/
+*.csv
+*.xlsx
+*.xls
+*.pdf
+*.sqlite*
+*.jpg
+*.JPG
+*.jpeg
+*.heic
+*.HEIC
+people.gen.js
+
+# 도구
+.venv/
+node_modules/
+.wrangler/
+.dev.vars
+__pycache__/
+*.pyc
+.DS_Store
+.claude/settings.local.json

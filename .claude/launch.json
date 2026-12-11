@@ -1,0 +1,17 @@
+{
+ "version": "0.0.1",
+ "configurations": [
+  {
+   "name": "사이트 미리보기",
+   "runtimeExecutable": "node_modules/.bin/wrangler",
+   "runtimeArgs": ["dev", "--port", "8787"],
+   "port": 8787
+  },
+  {
+   "name": "검수 도구",
+   "runtimeExecutable": ".venv/bin/python",
+   "runtimeArgs": ["pipeline/bit.py", "review"],
+   "port": 8765
+  }
+ ]
+}

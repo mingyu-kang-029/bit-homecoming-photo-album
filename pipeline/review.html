@@ -1,0 +1,121 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BIT 사진 검수</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--fg:#1d413d;--p:#3c9386;--pd:#2e766c;--m:#5d726e;--line:#c5e0db;--soft:#f4fbf9;--warn:#a65a10}
+*{box-sizing:border-box}body{margin:0;font-family:Pretendard,Apple SD Gothic Neo,sans-serif;color:var(--fg);background:#fff;font-size:15px;line-height:1.5}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:14px 24px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+header img{height:30px}nav{display:flex;gap:6px;flex-wrap:wrap}nav button{border:1px solid var(--line);background:#fff;color:var(--fg);border-radius:5px;padding:7px 12px;cursor:pointer;font:inherit;font-size:14px}
+nav button.on{background:var(--p);border-color:var(--p);color:#fff}nav b{font-weight:600;margin-left:5px}
+main{max-width:1280px;margin:auto;padding:22px 24px 90px}.help{color:var(--m);margin:0 0 18px;font-size:14px}
+.card{border:1px solid var(--line);border-radius:6px;padding:16px;margin-bottom:14px;background:#fff}.card.conflict{border-color:#e5b77f}
+.head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.head strong{font-size:17px}.chip{font-size:12px;padding:2px 8px;border-radius:99px;background:#ddf1ec;color:#287468}.chip.warn{background:#fdeedc;color:var(--warn)}.count{color:var(--m);font-size:13px}
+.faces{display:flex;gap:6px;flex-wrap:wrap}.face{position:relative;width:76px;height:76px;border-radius:5px;overflow:hidden;cursor:pointer;background:var(--soft);border:2px solid transparent;padding:0}
+.face img{width:100%;height:100%;object-fit:cover;display:block}.face.sel{border-color:#c0392b}.face.sel::after{content:"제외";position:absolute;inset:auto 0 0 0;background:#c0392bd9;color:#fff;font-size:11px;text-align:center}.face .t{position:absolute;left:0;right:0;top:0;background:#000a;color:#fff;font-size:10px;text-align:center}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.tags figure{margin:0;width:150px;font-size:12px;color:var(--m)}.tags img{width:150px;height:110px;object-fit:cover;border:1px solid var(--line);border-radius:4px;display:block}
+.votes button{border:1px solid #9ecfc7;background:#fff;color:#255f57;border-radius:5px;padding:5px 10px;margin:0 5px 5px 0;cursor:pointer;font:inherit;font-size:13px}
+.row{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:10px}input,select{font:inherit;padding:7px 9px;border:1px solid #add6cf;border-radius:5px;background:#fff;color:var(--fg)}input.nm{width:120px}.btn{border:0;background:var(--p);color:#fff;border-radius:5px;padding:8px 13px;cursor:pointer;font:inherit;font-size:14px}.btn:hover{background:var(--pd)}.ghost{background:#fff;color:#255f57;border:1px solid #9ecfc7}.ghost:hover{background:var(--soft)}.danger{color:#a03131;border-color:#e4b9b4}
+.more{background:none;border:0;color:#31766d;text-decoration:underline;cursor:pointer;font:inherit;font-size:13px}.empty{padding:50px;text-align:center;color:var(--m);border:1px dashed var(--line);border-radius:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}.grid .card{margin:0;padding:10px}.big{width:100%;aspect-ratio:1;object-fit:cover;border-radius:5px;display:block}
+.stage{position:relative;line-height:0;margin:10px 0}.stage img{width:100%;border-radius:5px}.box{position:absolute;border:2px solid #fff;box-shadow:0 0 0 1px #0007;cursor:pointer;background:none;padding:0}.box.ok{border-color:#6dcbbb}.box.bad{border-color:#f39c12}.box span{position:absolute;left:0;top:100%;background:#000b;color:#fff;font-size:11px;line-height:1.3;padding:1px 4px;white-space:nowrap}.box.on{border-color:#e74c3c;border-width:3px}
+.ctx{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}.ctx img{width:100%;height:220px;object-fit:cover;object-position:top;border-radius:4px;display:block;background:var(--soft)}
+.sug{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin:10px 0}.sug.none{color:var(--m);font-size:14px}.cand{padding:10px 0 2px;border-top:1px solid var(--line);margin-top:10px}.cand-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.cand-top b{font-size:16px}.grow{flex:1}.cand ul{margin:6px 0 4px;padding-left:18px;color:var(--m);font-size:13.5px}.lv{font-size:12px;padding:2px 8px;border-radius:99px;font-weight:600}.lv1{background:#cdeee6;color:#1f6b5f}.lv2{background:#fdeedc;color:var(--warn)}.lv3{background:#edf0ef;color:#5d726e}.proof{display:flex;gap:6px;margin:6px 0}.proof img{height:110px;border-radius:4px;display:block}
+@media(max-width:700px){.ctx{grid-template-columns:repeat(2,1fr)}}
+.ctx8{grid-template-columns:repeat(8,1fr)}.ctx8 img{height:170px}.okcard{border-color:#9dcec5;background:#fbfffe}.bar2{flex:1;min-width:120px;height:8px;background:#e3f1ee;border-radius:99px;overflow:hidden}.bar2 i{display:block;height:100%;background:var(--p)}
+.card.final{scroll-margin-top:80px}
+@media(max-width:900px){.ctx8{grid-template-columns:repeat(4,1fr)}}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--fg);color:#fff;padding:9px 16px;border-radius:5px;font-size:14px;opacity:0;transition:.2s;pointer-events:none}#toast.on{opacity:1}
+</style></head><body>
+<header><img src="/logo.png" alt="BIT"><nav id="nav"></nav><span class="count" id="stat"></span></header><main id="main"></main><div id="toast" role="status"></div>
+<datalist id="people"></datalist>
+<script>
+const COHORTS=['PEB',...Array.from({length:41},(_,i)=>i+'기'),'교수님','기타'];
+let S=null,tab='final',finalOpen=null,groupIdx=0,sel=new Set(),openFaces=new Set(),pos=new Map();
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pretty=l=>l?l.replace('|',' '):'이름 없음',toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1800)};
+async function post(a,b,msg){const y=scrollY;const r=await fetch('/api/'+a,{method:'POST',body:JSON.stringify(b)});const j=await r.json();if(j.error){alert(j.error);return}S=j;sel.clear();if(msg)toast(msg);render();scrollTo(0,y)}
+const cohortSel=(v)=>`<select class="co" aria-label="기수">${COHORTS.map(c=>`<option ${c===v?'selected':''}>${c}</option>`).join('')}</select>`;
+const nameForm=(cohort,name,btn)=>`${cohortSel(cohort||'')}<input class="nm" list="people" placeholder="이름" value="${esc(name||'')}" aria-label="이름"><button class="btn" data-act="save">${btn}</button>`;
+function faceBtns(faces,limit){return faces.slice(0,limit).map(f=>`<button class="face ${sel.has(f.key)?'sel':''}" data-face="${f.key}" title="${esc(f.tag||'')} · ${f.sim}"><img loading="lazy" src="/face/${f.key}.jpg" alt="">${f.tag?`<span class="t">${esc(f.tag)}</span>`:''}</button>`).join('')}
+function personCard(p){
+ const v=p.votes||[];const top=v[0]||{};const [c,n]=(p.label||'|').split('|');const open=openFaces.has(p.cid);const lim=open?9999:30;
+ const chip={conflict:'<span class="chip warn">이름 충돌</span>',weak:'<span class="chip warn">근거 부족</span>',unnamed:'<span class="chip warn">이름 없음</span>',auto:'<span class="chip">자동 확정</span>',locked:S.claude_read[p.label]?'<span class="chip warn">Claude가 명찰 판독, 확인 필요</span>':'<span class="chip">검수 완료</span>'}[p.status];
+ const tagKeys=v.flatMap(x=>x.keys.slice(0,3).map(k=>({k,n:x.name})));
+ return `<article class="card ${p.status==='conflict'?'conflict':''}" data-cid="${p.cid}"><div class="head"><strong>${esc(pretty(p.label))}</strong>${chip}${p.duplicate?'<span class="chip warn">같은 이름의 다른 얼굴 묶음</span>':''}<span class="count">사진 ${p.n_photos}장 · 얼굴 ${p.faces.length}개</span></div>
+ ${v.length?`<div class="votes">${v.map(x=>`<button data-vote="${esc(x.cohort||'')}|${esc(x.name)}">${esc(x.cohort||'기수?')} ${esc(x.name)} <small>${x.reads}장</small></button>`).join('')}</div>`:''}
+ ${tagKeys.length?`<details><summary class="count">명찰 원본 보기</summary><div class="tags">${tagKeys.map(t=>`<figure><img loading="lazy" src="/tag/${t.k}.jpg" alt=""><figcaption>${esc(t.n)}</figcaption></figure>`).join('')}</div></details>`:''}
+ ${suggestBlock(p)}<div class="faces">${faceBtns(p.faces,lim)}</div>${p.faces.length>30?`<button class="more" data-act="more">${open?'접기':`얼굴 ${p.faces.length}개 모두 보기`}</button>`:''}
+ <div class="row">${nameForm(c,n,'이 사람으로 확정')}<button class="btn ghost danger" data-act="detach">선택한 얼굴 빼기</button><button class="btn ghost" data-act="ignore">모르는 사람</button></div></article>`}
+const LV={'유력':'lv1','가능성':'lv2','참고':'lv3'};
+function suggestBlock(p){if(!['weak','unnamed','conflict'].includes(p.status))return'';const sug=[...((S.suggestions[p.cid]||{}).cands||[])].sort((a,b)=>({'유력':0,'가능성':1,'참고':2}[a.level]-{'유력':0,'가능성':1,'참고':2}[b.level])||(b.score-a.score));
+ const face=p.faces.slice(0,200),seen=new Set(),ctx=[];for(const f of [...face].sort((a,b)=>b.sim-a.sim)){if(seen.has(f.photo))continue;seen.add(f.photo);ctx.push(f.key);if(ctx.length===4)break}
+ const pics=`<div class="ctx">${ctx.map(k=>`<img loading="lazy" src="/context/${k}.jpg" alt="이 사람이 나온 사진">`).join('')}</div>`;
+ if(!sug.length)return pics+`<div class="sug none">자료만으로는 후보를 찾지 못했어요. 얼굴을 보고 아는 분이면 이름을 넣어주세요.</div>`;
+ return pics+`<div class="sug"><strong>이 사람인 것 같아요</strong><span class="count" style="margin-left:8px">확정된 사람을 숨기고 시험했을 때 1순위 적중: 유력 약 65% · 가능성 약 38% · 참고 약 17%</span>${sug.map(c=>`<div class="cand"><div class="cand-top"><span class="lv ${LV[c.level]}">${c.level}</span><b>${esc(pretty(c.label))}</b><span class="count">${c.table?c.table+'테이블':''}</span><span class="grow"></span><button class="btn" data-accept="${esc(c.label)}">맞아요</button><button class="btn ghost" data-reject="${esc(c.label)}">아니에요</button></div><ul>${c.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>${(c.proof||[]).length?`<div class="proof">${c.proof.slice(0,3).map(x=>`<a href="/context/${x.key}.jpg" target="_blank" rel="noopener"><img loading="lazy" src="/context/${x.key}.jpg" alt="근거 사진"></a>`).join('')}</div>`:''}</div>`).join('')}</div>`}
+function proposalCard(p){const open=openFaces.has(p.id);const seen=new Set();const ctx=[];for(const k of [...(p.proof||[]),...p.faces.map(f=>f.key)]){const ph=k.split('_')[0];if(seen.has(ph))continue;seen.add(ph);ctx.push(k);if(ctx.length===4)break}
+ return `<article class="card" data-pid="${p.id}"><div class="head"><strong>${esc(pretty(p.label))}</strong><span class="lv ${LV[p.level]||'lv2'}">${esc(p.level)}</span><span class="count">사진 ${p.faces.length}장</span></div><ul class="count" style="margin:4px 0 8px;padding-left:18px">${p.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul><div class="ctx">${ctx.map(k=>`<a href="/context/${k}.jpg" target="_blank" rel="noopener"><img loading="lazy" src="/context/${k}.jpg" alt="근거 사진"></a>`).join('')}</div><p class="count" style="margin:8px 0">아래에서 다른 사람 얼굴을 눌러 빼고 확정할 수 있어요.</p><div class="faces">${faceBtns(p.faces,open?9999:60)}</div>${p.faces.length>60?`<button class="more" data-pmore="${p.id}">${open?'접기':`얼굴 ${p.faces.length}개 모두 보기`}</button>`:''}<div class="row"><button class="btn" data-pacc="${p.id}">이 분이 맞아요</button><button class="btn ghost" data-prej="${p.id}">아니에요</button></div></article>`}
+const cohortNum=l=>{const c=l.split('|')[0];if(c==='PEB')return -1;if(c==='교수님')return 999;const n=parseInt(c);return Number.isNaN(n)?500:n};
+function finalList(){return S.people.filter(p=>p.label&&(p.status==='auto'||p.status==='locked')).sort((a,b)=>cohortNum(a.label)-cohortNum(b.label)||a.label.localeCompare(b.label,'ko'))}
+const sameFaces=(a,b)=>a.length===b.length&&a.every((k,i)=>k===b[i]);
+function isVerified(p){const v=S.verified[p.label];return !!v&&sameFaces(v,p.faces.map(f=>f.key).sort())}
+function finalCard(p){
+ const v=S.verified[p.label];const ok=isVerified(p);const changed=v&&!ok;
+ const byPhoto=new Map();for(const f of [...p.faces].sort((a,b)=>b.sim-a.sim))if(!byPhoto.has(f.photo))byPhoto.set(f.photo,f);
+ const uniq=[...byPhoto.values()];const pick=[...uniq.slice(0,3),...uniq.slice(-5).reverse()].filter((f,i,a)=>a.indexOf(f)===i);
+ const lows=[...p.faces].sort((a,b)=>a.sim-b.sim);const open=openFaces.has('f'+p.cid);
+ return `<article class="card final ${ok?'okcard':''}" data-cid="${p.cid}"><div class="head"><strong>${esc(pretty(p.label))}</strong>${ok?'<span class="chip">확인 완료</span>':changed?'<span class="chip warn">확인 후 사진이 바뀜</span>':''}<span class="count">사진 ${p.n_photos}장${S.seats[p.label]?' · '+S.seats[p.label]+'테이블':''}</span><span class="grow"></span><button class="btn ${ok?'ghost':''}" data-verify="${p.cid}">${ok?'확인 취소':'이 선배님이 맞아요'}</button></div>
+ <p class="count" style="margin:2px 0 8px">왼쪽 3장은 가장 닮은 사진, 나머지는 가장 덜 닮은 사진이에요. 다른 분이 있으면 아래 얼굴을 눌러 빼주세요.</p>
+ <div class="ctx ctx8">${pick.map(f=>`<a href="/context/${f.key}.jpg" target="_blank" rel="noopener"><img loading="lazy" src="/context/${f.key}.jpg" alt=""></a>`).join('')}</div>
+ <div class="faces">${faceBtns(lows,open?9999:36)}</div>${p.faces.length>36?`<button class="more" data-fmore="${p.cid}">${open?'접기':`얼굴 ${p.faces.length}개 모두 보기 (덜 닮은 순)`}</button>`:''}
+ <div class="row"><button class="btn ghost danger" data-act="detach">선택한 얼굴 빼기</button><span class="count">빠진 얼굴은 이 선배님의 내 사진에서 제외돼요. 전체 사진에는 그대로 있어요.</span></div></article>`}
+function render(){
+ const P=S.people,q={conflict:P.filter(p=>p.status==='conflict'),weak:P.filter(p=>p.status==='weak'),unnamed:P.filter(p=>p.status==='unnamed'),done:P.filter(p=>p.status==='auto'||p.status==='locked')};
+ const fin=finalList();const vdone=fin.filter(p=>isVerified(p)).length;
+ const tabs=[['final','최종 확인',`${vdone}/${fin.length}`],['found','찾은 후보',S.proposals.length],['conflict','이름 충돌',q.conflict.length],['weak','근거 부족',q.weak.length],['unnamed','이름 없음',q.unnamed.length],['groups','단체사진',S.groups.length],['done','확정된 사람',q.done.length]];
+ $('#nav').innerHTML=tabs.map(([k,t,n])=>`<button class="${tab===k?'on':''}" data-tab="${k}">${t}<b>${n}</b></button>`).join('');
+ const st=S.stats||{};$('#stat').textContent=`사진 ${st.photos||0} · 얼굴 ${st.faces||0} · 참석 명단 ${S.roster.length-S.absent.length-S.missing.length}/${S.roster.length-S.absent.length}명 확정 (불참 ${S.absent.length}명 제외)`;
+ $('#people').innerHTML=[...new Set([...S.roster,...P.map(p=>p.label).filter(Boolean)])].map(l=>`<option value="${esc(l.split('|')[1])}">${esc(pretty(l))}</option>`).join('');
+ const m=$('#main');
+ const help={final:'공개 전 마지막 확인입니다. 선배님마다 사진을 보고, 다른 분이 섞여 있으면 얼굴을 눌러 뺀 뒤 “이 선배님이 맞아요”를 눌러주세요. 확인 표시는 사이트에 영향을 주지 않고, 얼굴을 빼면 다음 빌드에 반영돼요.',found:'분류에서 빠져 있던 얼굴 중, 명찰이나 탁상 카드와 이어지는 묶음입니다. 얼굴을 보고 맞는지 확인해주세요.',conflict:'한 묶음에서 다른 이름이 함께 읽혔어요. 이름을 고르고, 다른 사람 얼굴은 눌러서 뺀 뒤 확정해주세요.',weak:'근거가 부족한 묶음입니다. 후보와 근거를 보고 맞으면 눌러주세요. 후보는 추정이라 틀릴 수 있어요. 확정 전에는 이름 검색에 나오지 않습니다.',unnamed:'명찰이 읽히지 않은 묶음입니다. 후보는 좌석표, 탁상 카드, 명찰 조각으로 추정한 것이라 틀릴 수 있어요. 맞으면 “맞아요”, 아니면 “아니에요”를 눌러주세요. 후보에 없으면 아래에 이름을 넣으면 됩니다.',groups:'얼굴이 많은 사진입니다. 네모를 눌러 이름을 넣거나, 얼굴이 가려진 분은 “사진에 추가”로 넣어주세요.',done:'사이트에 공개될 사람들입니다. 잘못 묶인 얼굴이 보이면 눌러서 빼주세요.'}[tab];
+ let body='';
+ if(tab==='final'){const L=fin;const idx=L.findIndex(p=>!isVerified(p));body=`<div class="card" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><strong>${vdone} / ${L.length}명 확인</strong><div class="bar2"><i style="width:${100*vdone/Math.max(L.length,1)}%"></i></div><button class="btn ghost" data-act="nextfinal" ${idx<0?'disabled':''}>다음 미확인 선배님으로</button><select id="jump" aria-label="선배님으로 이동"><option value="">이름으로 이동</option>${L.map(p=>`<option value="${p.cid}">${esc(pretty(p.label))}${isVerified(p)?' ✓':''}</option>`).join('')}</select></div>`+L.map(finalCard).join('')}
+ else if(tab==='found'){body=S.proposals.map(proposalCard).join('')}
+ else if(['conflict','weak','unnamed','done'].includes(tab)){body=q[tab].map(personCard).join('')}
+ else if(tab==='groups'){body=S.groups.length?groupView():''}
+ const miss=(tab==='unnamed'||tab==='found')&&S.missing.length?`<details class="card" open><summary><strong>아직 사진에서 못 찾은 명단 ${S.missing.length}명</strong></summary><p class="count" style="margin:8px 0 0">${S.missing.map(l=>esc(pretty(l))).join(' · ')}</p></details>`:'';
+ m.innerHTML=`<p class="help">${help}</p>`+miss+(body||`<div class="empty">검수할 항목이 없어요.</div>`);
+ if(tab==='groups'&&S.groups.length)loadGroup();
+}
+function groupView(){const g=S.groups[groupIdx%S.groups.length];return `<div class="row"><button class="btn ghost" data-act="prev">이전</button><span class="count">${groupIdx+1} / ${S.groups.length} · 얼굴 ${g.n}개, 미확인 ${g.unknown}개</span><button class="btn ghost" data-act="next">다음</button></div><div class="stage" id="stage"><img src="/photo/${g.photo}.jpg" alt="단체사진"></div><div class="row" id="gform"><span class="count" id="gpick">네모를 누르면 그 얼굴에 이름을 넣어요.</span>${nameForm('','','이름 넣기')}</div>`}
+let gKey=null;
+async function loadGroup(){const g=S.groups[groupIdx%S.groups.length];const fs=await(await fetch('/api/photo/'+g.photo)).json();const st=$('#stage');if(!st)return;st.insertAdjacentHTML('beforeend',fs.map(f=>{const ok=f.status==='auto'||f.status==='locked';return `<button class="box ${ok?'ok':'bad'}" data-box="${f.key}" style="left:${f.x1*100}%;top:${f.y1*100}%;width:${(f.x2-f.x1)*100}%;height:${(f.y2-f.y1)*100}%"><span>${esc(f.label?pretty(f.label):'')}</span></button>`}).join(''))}
+document.addEventListener('change',e=>{if(e.target.id==='jump'&&e.target.value){document.querySelector(`.final[data-cid="${e.target.value}"]`)?.scrollIntoView({block:'start'});e.target.value=''}});
+document.addEventListener('input',e=>{if(!e.target.classList.contains('nm'))return;const n=e.target.value.trim();const hit=S.roster.filter(l=>l.split('|')[1]===n);if(hit.length===1){const co=e.target.closest('.row').querySelector('.co');if(co)co.value=hit[0].split('|')[0]}});
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button,a');if(!t)return;
+ if(t.dataset.tab){tab=t.dataset.tab;sel.clear();render();scrollTo(0,0);return}
+ if(t.dataset.see){e.preventDefault();window.open('/photo/'+t.dataset.see+'.jpg');return}
+ if(t.dataset.box){gKey=t.dataset.box;document.querySelectorAll('.box.on').forEach(b=>b.classList.remove('on'));t.classList.add('on');$('#gpick').textContent='선택한 얼굴에 이름 넣기:';return}
+ if(t.dataset.verify){const p=S.people[+t.dataset.verify];const on=!isVerified(p);post('verify',{label:p.label,on,faces:p.faces.map(f=>f.key)},on?pretty(p.label)+' 확인 완료':'확인을 취소했어요');return}
+ if(t.dataset.fmore){const id='f'+t.dataset.fmore;openFaces.has(id)?openFaces.delete(id):openFaces.add(id);render();return}
+ if(t.dataset.act==='nextfinal'){const p=finalList().find(p=>!isVerified(p));if(p)document.querySelector(`.final[data-cid="${p.cid}"]`)?.scrollIntoView({block:'start'});return}
+ if(t.dataset.pmore){const id=t.dataset.pmore;openFaces.has(id)?openFaces.delete(id):openFaces.add(id);render();return}
+ if(t.dataset.pacc){const ks=[...sel];post('proposal',{id:t.dataset.pacc,accept:true,drop:ks},'확정했어요');return}
+ if(t.dataset.prej){post('proposal',{id:t.dataset.prej,accept:false},'후보에서 뺐어요');return}
+ if(t.dataset.accept||t.dataset.reject){const c=t.closest('[data-cid]');const P0=S.people[+c.dataset.cid];const[co,nm]=(t.dataset.accept||t.dataset.reject).split('|');const fs=P0.faces.map(f=>f.key);if(t.dataset.accept)post('assign',{faces:fs,cohort:co,name:nm},pretty(t.dataset.accept)+' 님으로 확정했어요');else post('reject',{faces:fs,cohort:co,name:nm},'후보에서 뺐어요');return}
+ if(t.dataset.face){const k=t.dataset.face;sel.has(k)?sel.delete(k):sel.add(k);t.classList.toggle('sel');return}
+ const card=t.closest('[data-cid],[data-key]');const p=card?.dataset.cid!==undefined?S.people[+card.dataset.cid]:null;const u=card?.dataset.key;
+ const a=t.dataset.act;
+ const faces=()=>p?p.faces.filter(f=>!sel.has(f.key)).map(f=>f.key):[u];
+ if(t.dataset.vote){const[c,n]=t.dataset.vote.split('|');if(u){post('assign',{faces:[u],cohort:c,name:n},'확정했어요');return}const box=card;box.querySelector('.co').value=c||'기타';box.querySelector('.nm').value=n;return}
+ const host=t.closest('.row');
+ if(a==='save'){const c=host.querySelector('.co').value,n=host.querySelector('.nm').value.trim();if(!n||!c){toast('기수와 이름을 넣어주세요');return}
+  if(tab==='groups'){if(!gKey){toast('얼굴 네모를 먼저 눌러주세요');return}post('assign',{faces:[gKey],cohort:c,name:n},'이름을 넣었어요');gKey=null;return}
+  const removed=p?[...sel].filter(k=>p.faces.some(f=>f.key===k)):[];
+  (async()=>{if(removed.length)await post('detach',{faces:removed});await post('assign',{faces:p?p.faces.filter(f=>!removed.includes(f.key)).map(f=>f.key):[u],cohort:c,name:n},'확정했어요')})();return}
+ if(a==='detach'){const ks=[...sel];if(!ks.length){toast('뺄 얼굴을 먼저 눌러주세요');return}post('detach',{faces:ks},'뺐어요');return}
+ if(a==='ignore'){post('ignore',{faces:p?(sel.size?[...sel]:faces()):[u]},'분류에서 제외했어요');return}
+ if(a==='more'){openFaces.has(p.cid)?openFaces.delete(p.cid):openFaces.add(p.cid);render();return}
+ if(a==='prev'||a==='next'){groupIdx=(groupIdx+(a==='next'?1:S.groups.length-1))%S.groups.length;gKey=null;render();scrollTo(0,0);return}
+});
+fetch('/api/state').then(r=>r.json()).then(j=>{S=j;render()});
+</script></body></html>

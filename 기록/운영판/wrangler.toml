@@ -1,0 +1,30 @@
+name = "bit-homecoming-photos"
+main = "deploy/worker.js"
+compatibility_date = "2025-09-01"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+run_worker_first = true
+
+[[r2_buckets]]
+binding = "PHOTOS"
+bucket_name = "bit-homecoming-photos"
+
+# 로그인 시도: IP당 1분에 10회
+[[ratelimits]]
+name = "LOGIN_LIMIT"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 10
+  period = 60
+
+# 내 사진 찾기(전화번호 뒷 4자리) 시도: IP당 1분에 10회
+[[ratelimits]]
+name = "FIND_LIMIT"
+namespace_id = "1002"
+
+  [ratelimits.simple]
+  limit = 10
+  period = 60
